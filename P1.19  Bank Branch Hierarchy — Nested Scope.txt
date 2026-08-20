@@ -1,0 +1,25 @@
+<<bank>>
+DECLARE
+    v_bank VARCHAR2(30) := 'CR7 Bank';
+    v_total_deposit NUMBER := 0;
+BEGIN
+    <<branch>>
+    DECLARE
+        v_branch VARCHAR2(30) := 'PORTUGAL';
+        v_deposit NUMBER := 7000;
+    BEGIN
+        bank.v_total_deposit := bank.v_total_deposit + v_deposit;
+
+        <<counter>>
+        DECLARE
+            v_token NUMBER := 1;
+        BEGIN
+            DBMS_OUTPUT.PUT_LINE('Bank   : ' || bank.v_bank);
+            DBMS_OUTPUT.PUT_LINE('Branch : ' || branch.v_branch);
+            DBMS_OUTPUT.PUT_LINE('Token  : ' || v_token);
+        END;
+    END;
+
+    DBMS_OUTPUT.PUT_LINE('Total Deposit : Rs. ' || v_total_deposit);
+END bank;
+/

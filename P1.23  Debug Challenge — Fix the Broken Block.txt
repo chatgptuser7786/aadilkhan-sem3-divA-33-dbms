@@ -1,0 +1,20 @@
+DECLARE
+    v_name VARCHAR2(50) := 'Aadil Khan';
+    c_bonus_rate CONSTANT NUMBER := 0.10;
+    v_sal NUMBER := 53000;
+    v_bonus NUMBER;
+    v_fname employees4.first_name%TYPE;
+BEGIN
+    v_bonus := v_sal * c_bonus_rate;
+
+    SELECT first_name
+    INTO v_fname
+    FROM employees4
+    WHERE employee_id = 113;
+
+    DBMS_OUTPUT.PUT_LINE('Employee Name : ' || v_name);
+    DBMS_OUTPUT.PUT_LINE('Employee (DB) : ' || v_fname);
+    DBMS_OUTPUT.PUT_LINE('Salary        : Rs. ' || v_sal);
+    DBMS_OUTPUT.PUT_LINE('Bonus         : Rs. ' || v_bonus);
+END;
+/

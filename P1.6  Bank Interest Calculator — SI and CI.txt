@@ -1,0 +1,14 @@
+DECLARE
+    v_principal NUMBER := 23333.3333;
+    v_rate NUMBER := 7.5;
+    v_years NUMBER := 3;
+    v_si NUMBER;
+    v_ci NUMBER;
+BEGIN
+    v_si := (v_principal * v_rate * v_years) / 100;
+    v_ci := (v_principal * POWER(1 + v_rate / 100, v_years)) - v_principal;
+
+    DBMS_OUTPUT.PUT_LINE('Simple Interest  : ' || ROUND(v_si, 0));
+    DBMS_OUTPUT.PUT_LINE('Compound Interest: ' || ROUND(v_ci, 0));
+END;
+/

@@ -1,0 +1,39 @@
+DECLARE
+    v_roll NUMBER := 33;
+    v_qty NUMBER;
+    v_price NUMBER;
+    v_coupon NUMBER := NULL;
+    v_gross NUMBER;
+    v_discount NUMBER;
+    v_taxable NUMBER;
+    v_cgst NUMBER;
+    v_sgst NUMBER;
+    v_total NUMBER;
+BEGIN
+    v_qty := MOD(v_roll, 5) + 2;
+    v_price := v_roll * 100 + 400;
+    v_gross := v_qty * v_price;
+    v_discount := v_gross * NVL(v_coupon, 0) / 100;
+    v_taxable := v_gross - v_discount;
+    v_cgst := v_taxable * 0.09;
+    v_sgst := v_taxable * 0.09;
+    v_total := ROUND(v_taxable + v_cgst + v_sgst);
+
+    DBMS_OUTPUT.PUT_LINE('========== KIRANA STORE BILL ==========');
+    DBMS_OUTPUT.PUT_LINE('Qty             : ' || v_qty);
+    DBMS_OUTPUT.PUT_LINE('Price           : Rs. ' || TO_CHAR(v_price, '99,999.99'));
+    DBMS_OUTPUT.PUT_LINE('Gross Amount    : Rs. ' || TO_CHAR(v_gross, '99,999.99'));
+
+    IF v_coupon IS NULL THEN
+        DBMS_OUTPUT.PUT_LINE('No coupon');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Coupon applied: ' || v_coupon || '%');
+    END IF;
+
+    DBMS_OUTPUT.PUT_LINE('Discount        : Rs. ' || TO_CHAR(v_discount, '99,999.99'));
+    DBMS_OUTPUT.PUT_LINE('Taxable Amount  : Rs. ' || TO_CHAR(v_taxable, '99,999.99'));
+    DBMS_OUTPUT.PUT_LINE('CGST (9%)       : Rs. ' || TO_CHAR(v_cgst, '99,999.99'));
+    DBMS_OUTPUT.PUT_LINE('SGST (9%)       : Rs. ' || TO_CHAR(v_sgst, '99,999.99'));
+    DBMS_OUTPUT.PUT_LINE('Final Total     : Rs. ' || v_total);
+END;
+/

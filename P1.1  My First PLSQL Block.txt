@@ -1,0 +1,16 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+    v_message   VARCHAR2(10) := 'Welcome!';
+    v_roll_no   NUMBER := 33;
+    v_lucky_no  NUMBER;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Name : ' || 'Aadilkhan');
+    DBMS_OUTPUT.PUT_LINE('Roll Number : ' || v_roll_no);
+    DBMS_OUTPUT.PUT_LINE(v_message);
+
+    v_lucky_no := MOD(v_roll_no, 7) + 1;
+
+    DBMS_OUTPUT.PUT_LINE('Lucky Number : ' || v_lucky_no);
+END;
+/

@@ -1,0 +1,15 @@
+DECLARE
+    v_roll NUMBER := 33;
+    v_n NUMBER;
+BEGIN
+    v_n := MOD(v_roll, 12) + 1;
+
+    DBMS_OUTPUT.PUT_LINE('Date Function Playground');
+    DBMS_OUTPUT.PUT_LINE('------------------------');
+    DBMS_OUTPUT.PUT_LINE('Today               : ' || TO_CHAR(SYSDATE, 'Day, DD "th" Month YYYY'));
+    DBMS_OUTPUT.PUT_LINE('After ' || v_n || ' months     : ' || TO_CHAR(ADD_MONTHS(SYSDATE, v_n), 'DD-MON-YYYY'));
+    DBMS_OUTPUT.PUT_LINE('Last Day of Month   : ' || TO_CHAR(LAST_DAY(SYSDATE), 'DD-MON-YYYY'));
+    DBMS_OUTPUT.PUT_LINE('Next Monday         : ' || TO_CHAR(NEXT_DAY(SYSDATE, 'MONDAY'), 'DD-MON-YYYY'));
+    DBMS_OUTPUT.PUT_LINE('Days Left This Month: ' || TRUNC(LAST_DAY(SYSDATE) - SYSDATE) || ' days');
+END;
+/

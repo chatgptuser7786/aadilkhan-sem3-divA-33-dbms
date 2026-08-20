@@ -1,0 +1,44 @@
+CREATE TABLE employees3 (
+    employee_id NUMBER,
+    first_name VARCHAR2(50),
+    salary NUMBER,
+    department_id NUMBER
+);
+
+
+INSERT INTO employees3 VALUES (201, 'Ronaldo', 13000, 20);
+INSERT INTO employees3 VALUES (202, 'Messi', 6000, 20);
+
+INSERT INTO employees3 VALUES (203, 'Mbappe', 6500, 40);
+
+INSERT INTO employees3 VALUES (204, 'Neymar', 4200, 60);
+INSERT INTO employees3 VALUES (205, 'Haaland', 3500, 60);
+INSERT INTO employees3 VALUES (206, 'Salah', 3200, 60);
+INSERT INTO employees3 VALUES (207, 'Vinicius', 4800, 60);
+INSERT INTO employees3 VALUES (208, 'Bellingham', 9000, 60);
+
+COMMIT;
+
+
+DECLARE
+    v_roll NUMBER := 33;
+    v_dept NUMBER;
+    v_cnt NUMBER;
+    v_avg NUMBER(10,2);
+    v_max NUMBER(10,2);
+BEGIN
+    v_dept := (MOD(v_roll, 6) + 1) * 10;
+
+    SELECT COUNT(*), ROUND(AVG(salary), 2), MAX(salary)
+    INTO v_cnt, v_avg, v_max
+    FROM employees3
+    WHERE department_id = v_dept;
+
+    DBMS_OUTPUT.PUT_LINE('Department Statistics');
+    DBMS_OUTPUT.PUT_LINE('---------------------');
+    DBMS_OUTPUT.PUT_LINE('Department ID : ' || v_dept);
+    DBMS_OUTPUT.PUT_LINE('Employee Count: ' || v_cnt);
+    DBMS_OUTPUT.PUT_LINE('Average Salary: ' || NVL(TO_CHAR(v_avg), 'N/A'));
+    DBMS_OUTPUT.PUT_LINE('Maximum Salary: ' || NVL(TO_CHAR(v_max), 'N/A'));
+END;
+/

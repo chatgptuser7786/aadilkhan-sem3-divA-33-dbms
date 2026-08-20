@@ -1,0 +1,29 @@
+DECLARE
+    v_roll NUMBER := 33;
+    c_gst CONSTANT NUMBER := 18;
+    v_plan NUMBER;
+    v_plan_name VARCHAR2(20) := 'Jio 28-Day Plan';
+    v_gst NUMBER(8,2);
+    v_total NUMBER(8,2);
+BEGIN
+    CASE MOD(v_roll, 4) + 1
+        WHEN 1 THEN v_plan := 199;
+        WHEN 2 THEN v_plan := 299;
+        WHEN 3 THEN v_plan := 399;
+        WHEN 4 THEN v_plan := 599;
+    END CASE;
+
+    v_gst := ROUND(v_plan * c_gst / 100, 2);
+    v_total := v_plan + v_gst;
+
+    DBMS_OUTPUT.PUT_LINE('======================================');
+    DBMS_OUTPUT.PUT_LINE('      MOBILE RECHARGE RECEIPT');
+    DBMS_OUTPUT.PUT_LINE('======================================');
+    DBMS_OUTPUT.PUT_LINE(RPAD('Plan Name', 15) || ': ' || v_plan_name);
+    DBMS_OUTPUT.PUT_LINE(RPAD('Base Price', 15) || ': ' || TO_CHAR(v_plan, '99,999.99'));
+    DBMS_OUTPUT.PUT_LINE(RPAD('GST @18%', 15) || ': ' || TO_CHAR(v_gst, '99,999.99'));
+    DBMS_OUTPUT.PUT_LINE(RPAD('Total', 15) || ': ' || TO_CHAR(v_total, '99,999.99'));
+    DBMS_OUTPUT.PUT_LINE(RPAD('Valid Till', 15) || ': ' || TO_CHAR(SYSDATE + 28, 'DD-MON-YYYY'));
+    DBMS_OUTPUT.PUT_LINE('======================================');
+END;
+/

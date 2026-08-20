@@ -1,0 +1,38 @@
+CREATE TABLE departments3 (
+    department_id NUMBER,
+    department_name VARCHAR2(50),
+    location_id NUMBER
+);
+
+INSERT INTO departments3 VALUES (30, 'Administration', 1700);
+INSERT INTO departments3 VALUES (40, 'Human Resources', 2400);
+INSERT INTO departments3 VALUES (110, 'Accounting', 1700);
+
+COMMIT;
+
+DECLARE
+    v_roll NUMBER := 33;
+    v_id NUMBER;
+    v_count NUMBER;
+    v_dname departments3.department_name%TYPE;
+    v_loc departments3.location_id%TYPE;
+BEGIN
+    v_id := ((v_roll + 2) MOD 11 + 1) * 10;
+
+    SELECT COUNT(*)
+    INTO v_count
+    FROM departments3
+    WHERE department_id = v_id;
+
+    IF v_count > 0 THEN
+        SELECT department_name, location_id
+        INTO v_dname, v_loc
+        FROM departments3
+        WHERE department_id = v_id;
+
+        DBMS_OUTPUT.PUT_LINE('Dept ' || v_id || ': ' || v_dname || ' at location ' || v_loc);
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('No department found with ID ' || v_id);
+    END IF;
+END;
+/

@@ -1,0 +1,28 @@
+DECLARE
+    v_roll NUMBER := 33;
+    v_amount NUMBER;
+    v_n500 NUMBER;
+    v_n200 NUMBER;
+    v_n100 NUMBER;
+    v_rem NUMBER;
+BEGIN
+    v_amount := (v_roll * 137) + 1000;
+
+    v_n500 := TRUNC(v_amount / 500);
+    v_rem := MOD(v_amount, 500);
+
+    v_n200 := TRUNC(v_rem / 200);
+    v_rem := MOD(v_rem, 200);
+
+    v_n100 := TRUNC(v_rem / 100);
+    v_rem := MOD(v_rem, 100);
+
+    DBMS_OUTPUT.PUT_LINE('ATM Note Splitter');
+    DBMS_OUTPUT.PUT_LINE('-----------------');
+    DBMS_OUTPUT.PUT_LINE('Withdrawal Amount : Rs. ' || v_amount);
+    DBMS_OUTPUT.PUT_LINE('500 Notes         : ' || v_n500);
+    DBMS_OUTPUT.PUT_LINE('200 Notes         : ' || v_n200);
+    DBMS_OUTPUT.PUT_LINE('100 Notes         : ' || v_n100);
+    DBMS_OUTPUT.PUT_LINE('Undispensed Amount: Rs. ' || v_rem);
+END;
+/

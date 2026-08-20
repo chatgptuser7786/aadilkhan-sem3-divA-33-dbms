@@ -1,0 +1,37 @@
+CREATE TABLE employees2 (
+    e_id NUMBER,
+    e_nm VARCHAR2(50),
+    job_id VARCHAR2(20),
+    dept_id NUMBER,
+    e_sal NUMBER,
+    hire_date DATE
+);
+
+INSERT INTO employees2 VALUES (33, 'Aadil Khan', 'IT_PROG', 10, 50000, DATE '2022-06-15');
+
+COMMIT;
+
+
+DECLARE
+    v_id NUMBER := 33;
+    v_emp employees2%ROWTYPE;
+    v_years NUMBER;
+BEGIN
+
+    SELECT *
+    INTO v_emp
+    FROM employees2
+    WHERE e_id = v_id;
+
+    v_years := TRUNC(MONTHS_BETWEEN(SYSDATE, v_emp.hire_date) / 12);
+
+    DBMS_OUTPUT.PUT_LINE('----- Employee Profile Card -----');
+    DBMS_OUTPUT.PUT_LINE('Name           : ' || v_emp.e_nm);
+    DBMS_OUTPUT.PUT_LINE('Job ID         : ' || v_emp.job_id);
+    DBMS_OUTPUT.PUT_LINE('Department ID  : ' || v_emp.dept_id);
+    DBMS_OUTPUT.PUT_LINE('Salary         : Rs.' || v_emp.e_sal);
+    DBMS_OUTPUT.PUT_LINE('Hire Date      : ' || v_emp.hire_date);
+    DBMS_OUTPUT.PUT_LINE('Experience     : ' || v_years || ' Years');
+
+END;
+/

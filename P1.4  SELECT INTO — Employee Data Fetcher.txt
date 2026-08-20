@@ -1,0 +1,26 @@
+CREATE TABLE employees (
+    e_id NUMBER,
+    e_nm VARCHAR2(20),
+    e_sal NUMBER
+);
+
+INSERT INTO employees VALUES (33, 'Aadil', 50000);
+
+COMMIT;
+
+DECLARE
+    v_id NUMBER := 33;
+    v_name employees.e_nm%TYPE;
+    v_salary employees.e_sal%TYPE;
+BEGIN
+
+    SELECT e_nm, e_sal
+    INTO v_name, v_salary
+    FROM employees
+    WHERE e_id = v_id;
+
+    DBMS_OUTPUT.PUT_LINE('Employee : ' || v_name);
+    DBMS_OUTPUT.PUT_LINE('Salary : ' || v_salary);
+
+END;
+/

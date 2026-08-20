@@ -1,0 +1,35 @@
+DECLARE
+    v_name VARCHAR2(30) := 'Aadil Khan';
+    v_roll NUMBER := 33;
+    v_dob DATE := TO_DATE('1960-07-15', 'YYYY-MM-DD');
+    v_pnr VARCHAR2(20);
+    v_jdate DATE;
+    v_base_fare NUMBER;
+    v_age NUMBER;
+    v_final_fare NUMBER;
+BEGIN
+    v_pnr := 'GJ' || TO_CHAR(SYSDATE, 'YYMM') || LPAD(v_roll, 4, '0');
+    v_jdate := SYSDATE + (MOD(v_roll, 30) + 1);
+    v_base_fare := v_roll * 50 + 200;
+    v_age := TRUNC(MONTHS_BETWEEN(SYSDATE, v_dob) / 12);
+
+    IF v_age >= 60 THEN
+        v_final_fare := ROUND(v_base_fare * 0.60, 2);
+    ELSE
+        v_final_fare := v_base_fare;
+    END IF;
+
+    DBMS_OUTPUT.PUT_LINE('==============================================');
+    DBMS_OUTPUT.PUT_LINE('           IRCTC RAILWAY TICKET');
+    DBMS_OUTPUT.PUT_LINE('==============================================');
+    DBMS_OUTPUT.PUT_LINE(RPAD('Passenger', 18) || ': ' || v_name);
+    DBMS_OUTPUT.PUT_LINE(RPAD('Roll No', 18) || ': ' || v_roll);
+    DBMS_OUTPUT.PUT_LINE(RPAD('PNR', 18) || ': ' || v_pnr);
+    DBMS_OUTPUT.PUT_LINE(RPAD('DOB', 18) || ': ' || TO_CHAR(v_dob, 'DD-MON-YYYY'));
+    DBMS_OUTPUT.PUT_LINE(RPAD('Age', 18) || ': ' || v_age || ' Years');
+    DBMS_OUTPUT.PUT_LINE(RPAD('Journey Date', 18) || ': ' || TO_CHAR(v_jdate, 'Day, DD-MON-YYYY'));
+    DBMS_OUTPUT.PUT_LINE(RPAD('Base Fare', 18) || ': Rs. ' || TO_CHAR(v_base_fare, '9,999.99'));
+    DBMS_OUTPUT.PUT_LINE(RPAD('Final Fare', 18) || ': Rs. ' || TO_CHAR(v_final_fare, '9,999.99'));
+    DBMS_OUTPUT.PUT_LINE('==============================================');
+END;
+/

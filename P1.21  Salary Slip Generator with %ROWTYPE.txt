@@ -1,0 +1,60 @@
+CREATE TABLE employees4 (
+    employee_id NUMBER,
+    first_name VARCHAR2(50),
+    last_name VARCHAR2(50),
+    job_id VARCHAR2(20),
+    salary NUMBER
+);
+
+
+INSERT INTO employees4 VALUES (101, 'Ronaldo', 'Dos Santos', 'AD_VP', 17000);
+INSERT INTO employees4 VALUES (102, 'Messi', 'Lionel', 'AD_VP', 15000);
+INSERT INTO employees4 VALUES (103, 'Mbappe', 'Kylian', 'IT_PROG', 9000);
+INSERT INTO employees4 VALUES (104, 'Neymar', 'Junior', 'IT_PROG', 6000);
+INSERT INTO employees4 VALUES (105, 'Haaland', 'Erling', 'IT_PROG', 4800);
+INSERT INTO employees4 VALUES (106, 'Salah', 'Mohamed', 'IT_PROG', 4800);
+INSERT INTO employees4 VALUES (107, 'Vinicius', 'Junior', 'IT_PROG', 4200);
+INSERT INTO employees4 VALUES (113, 'Bellingham', 'Jude', 'IT_PROG', 5000);
+
+COMMIT;
+
+
+DECLARE
+    v_roll NUMBER := 33;
+    v_id NUMBER;
+    v_emp employees4%ROWTYPE;
+    v_da NUMBER(10,2);
+    v_hra NUMBER(10,2);
+    v_pf NUMBER(10,2);
+    v_net NUMBER(10,2);
+BEGIN
+    v_id := 100 + MOD(v_roll, 20);
+
+    SELECT *
+    INTO v_emp
+    FROM employees4
+    WHERE employee_id = v_id;
+
+    v_da := v_emp.salary * 0.40;
+    v_hra := v_emp.salary * 0.20;
+    v_pf := v_emp.salary * 0.12;
+    v_net := v_emp.salary + v_da + v_hra - v_pf;
+
+    DBMS_OUTPUT.PUT_LINE('===================================================');
+    DBMS_OUTPUT.PUT_LINE('               LJ SOFTWARE PVT. LTD.');
+    DBMS_OUTPUT.PUT_LINE('                  SALARY SLIP');
+    DBMS_OUTPUT.PUT_LINE('                 ' || TO_CHAR(SYSDATE, 'Month YYYY'));
+    DBMS_OUTPUT.PUT_LINE('===================================================');
+    DBMS_OUTPUT.PUT_LINE('Employee ID : ' || v_emp.employee_id);
+    DBMS_OUTPUT.PUT_LINE('Employee    : ' || v_emp.first_name || ' ' || v_emp.last_name);
+    DBMS_OUTPUT.PUT_LINE('Job         : ' || v_emp.job_id);
+    DBMS_OUTPUT.PUT_LINE('---------------------------------------------------');
+    DBMS_OUTPUT.PUT_LINE(RPAD('Basic Salary', 20) || LPAD(TO_CHAR(v_emp.salary, '99,99,999.99'), 15));
+    DBMS_OUTPUT.PUT_LINE(RPAD('DA (40%)', 20) || LPAD(TO_CHAR(v_da, '99,99,999.99'), 15));
+    DBMS_OUTPUT.PUT_LINE(RPAD('HRA (20%)', 20) || LPAD(TO_CHAR(v_hra, '99,99,999.99'), 15));
+    DBMS_OUTPUT.PUT_LINE(RPAD('PF (12%)', 20) || LPAD(TO_CHAR(v_pf, '99,99,999.99'), 15));
+    DBMS_OUTPUT.PUT_LINE('---------------------------------------------------');
+    DBMS_OUTPUT.PUT_LINE(RPAD('NET PAY', 20) || LPAD(TO_CHAR(v_net, '99,99,999.99'), 15));
+    DBMS_OUTPUT.PUT_LINE('===================================================');
+END;
+/

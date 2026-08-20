@@ -1,0 +1,14 @@
+DECLARE
+    v_name        VARCHAR2(50) := 'Aadilkhan';
+    v_marks       NUMBER(5,2) := 420;
+    v_percentage  NUMBER(5,2);
+    v_dob         DATE := ('07-jan-2007'); 
+    v_passed      BOOLEAN := TRUE;
+BEGIN
+    v_percentage := ROUND((v_marks/500)*100, 2);
+    DBMS_OUTPUT.PUT_LINE('Name         : ' || v_name);
+    DBMS_OUTPUT.PUT_LINE('Marks        : ' || v_marks);
+    DBMS_OUTPUT.PUT_LINE('Percentage   : ' || v_percentage || '%');
+    DBMS_OUTPUT.PUT_LINE('Today''s Date : ' || TO_CHAR(SYSDATE, 'DD-MON-YYYY'));
+END;
+/
