@@ -1,0 +1,93 @@
+DECLARE
+    v_seed NUMBER := 33;
+    v_salary NUMBER;
+    v_existing_emi NUMBER;
+    v_loan_amount NUMBER;
+    v_annual_rate NUMBER;
+    v_tenure NUMBER;
+    v_monthly_rate NUMBER;
+    v_emi NUMBER;
+    v_foir_limit NUMBER;
+    v_total_emi NUMBER;
+    v_max_loan NUMBER;
+    v_approved_amount NUMBER;
+    v_decision VARCHAR2(20);
+BEGIN
+    v_salary := v_seed * 5000 + 25000;
+    v_existing_emi := v_seed * 100;
+    v_loan_amount := v_seed * 10000 + 200000;
+    v_annual_rate := 9;
+    v_tenure := 60;
+
+    v_monthly_rate := v_annual_rate / 12 / 100;
+    v_foir_limit := v_salary * 0.40;
+    v_max_loan := v_salary * 60;
+
+    v_emi := ROUND(
+        v_loan_amount * v_monthly_rate * POWER(1 + v_monthly_rate, v_tenure) /
+        (POWER(1 + v_monthly_rate, v_tenure) - 1), 2
+    );
+
+    v_total_emi := v_existing_emi + v_emi;
+    v_approved_amount := v_loan_amount;
+
+    IF v_salary < 25000 THEN
+        v_approved_amount := 0;
+    ELSIF v_loan_amount > v_max_loan THEN
+        v_approved_amount := v_max_loan;
+    ELSIF v_total_emi > v_foir_limit THEN
+        v_approved_amount := v_loan_amount;
+
+        WHILE v_total_emi > v_foir_limit AND v_approved_amount > 0 LOOP
+            v_approved_amount := v_approved_amount - 10000;
+
+            IF v_approved_amount < 0 THEN
+                v_approved_amount := 0;
+            END IF;
+
+            IF v_approved_amount > 0 THEN
+                v_emi := ROUND(
+                    v_approved_amount * v_monthly_rate * POWER(1 + v_monthly_rate, v_tenure) /
+                    (POWER(1 + v_monthly_rate, v_tenure) - 1), 2
+                );
+
+                v_total_emi := v_existing_emi + v_emi;
+            ELSE
+                v_total_emi := v_existing_emi;
+            END IF;
+        END LOOP;
+    END IF;
+
+    IF v_salary < 25000 OR v_approved_amount = 0 THEN
+        v_decision := 'REJECTED';
+    ELSIF v_approved_amount = v_loan_amount THEN
+        v_decision := 'APPROVED';
+    ELSE
+        v_decision := 'CONDITIONAL';
+    END IF;
+
+    DBMS_OUTPUT.PUT_LINE('========== LOAN AFFORDABILITY CHECKER ==========');
+    DBMS_OUTPUT.PUT_LINE('Monthly Salary   : Rs. ' || v_salary);
+    DBMS_OUTPUT.PUT_LINE('Existing EMI     : Rs. ' || v_existing_emi);
+    DBMS_OUTPUT.PUT_LINE('Requested Loan   : Rs. ' || v_loan_amount);
+    DBMS_OUTPUT.PUT_LINE('Annual Rate      : ' || v_annual_rate || '%');
+    DBMS_OUTPUT.PUT_LINE('Tenure           : ' || v_tenure || ' Months');
+    DBMS_OUTPUT.PUT_LINE('FOIR Limit       : Rs. ' || ROUND(v_foir_limit, 2));
+    DBMS_OUTPUT.PUT_LINE('Calculated EMI   : Rs. ' || v_emi);
+    DBMS_OUTPUT.PUT_LINE('Approved Amount  : Rs. ' || v_approved_amount);
+
+    CASE v_decision
+        WHEN 'APPROVED' THEN
+            DBMS_OUTPUT.PUT_LINE('Decision         : APPROVED');
+        WHEN 'CONDITIONAL' THEN
+            DBMS_OUTPUT.PUT_LINE('Decision         : CONDITIONAL');
+        ELSE
+            DBMS_OUTPUT.PUT_LINE('Decision         : REJECTED');
+    END CASE;
+
+    DBMS_OUTPUT.PUT_LINE('Existing EMI     : Rs. ' || v_existing_emi);
+    DBMS_OUTPUT.PUT_LINE('New Loan EMI     : Rs. ' || v_emi);
+    DBMS_OUTPUT.PUT_LINE('Total EMI        : Rs. ' || v_total_emi);
+    DBMS_OUTPUT.PUT_LINE('Monthly Balance  : Rs. ' || ROUND(v_salary - v_total_emi, 2));
+END;
+/

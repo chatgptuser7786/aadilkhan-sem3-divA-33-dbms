@@ -1,0 +1,80 @@
+DECLARE
+    v_food NUMBER := 350;
+    v_distance NUMBER := 5;
+    v_base NUMBER := 0;
+    v_rain BOOLEAN := TRUE;
+    v_late_night BOOLEAN := FALSE;
+    v_festival BOOLEAN := FALSE;
+    v_peak_hour BOOLEAN := FALSE;
+    v_first_order BOOLEAN := FALSE;
+    v_rain_charge NUMBER := 0;
+    v_late_charge NUMBER := 0;
+    v_festival_charge NUMBER := 0;
+    v_peak_charge NUMBER := 0;
+    v_discount NUMBER := 0;
+    v_final_delivery NUMBER := 0;
+    v_grand_total NUMBER := 0;
+BEGIN
+    IF v_distance < 3 THEN
+        v_base := 0;
+    ELSIF v_distance <= 8 THEN
+        v_base := 29;
+    ELSIF v_distance <= 15 THEN
+        v_base := 49;
+    ELSE
+        v_base := 79;
+    END IF;
+
+    CASE
+        WHEN v_rain THEN
+            v_rain_charge := ROUND(v_base * 0.20);
+        ELSE
+            v_rain_charge := 0;
+    END CASE;
+
+    CASE
+        WHEN v_late_night THEN
+            v_late_charge := ROUND(v_base * 0.15);
+        ELSE
+            v_late_charge := 0;
+    END CASE;
+
+    CASE
+        WHEN v_festival THEN
+            v_festival_charge := ROUND(v_base * 0.10);
+        ELSE
+            v_festival_charge := 0;
+    END CASE;
+
+    CASE
+        WHEN v_peak_hour THEN
+            v_peak_charge := ROUND(v_base * 0.10);
+        ELSE
+            v_peak_charge := 0;
+    END CASE;
+
+    v_final_delivery := v_base + v_rain_charge + v_late_charge + v_festival_charge + v_peak_charge;
+
+    IF v_food > 499 THEN
+        v_discount := v_final_delivery;
+        v_final_delivery := 0;
+    ELSIF v_first_order THEN
+        v_discount := ROUND(v_final_delivery * 0.50);
+        v_final_delivery := v_final_delivery - v_discount;
+    END IF;
+
+    v_grand_total := v_food + v_final_delivery;
+
+    DBMS_OUTPUT.PUT_LINE('========== ZOMATO DELIVERY RECEIPT ==========');
+    DBMS_OUTPUT.PUT_LINE('Food Total       : Rs. ' || v_food);
+    DBMS_OUTPUT.PUT_LINE('Distance         : ' || v_distance || ' km');
+    DBMS_OUTPUT.PUT_LINE('Base Delivery    : Rs. ' || v_base);
+    DBMS_OUTPUT.PUT_LINE('Rain Surcharge   : Rs. ' || v_rain_charge);
+    DBMS_OUTPUT.PUT_LINE('Late Night       : Rs. ' || v_late_charge);
+    DBMS_OUTPUT.PUT_LINE('Festival         : Rs. ' || v_festival_charge);
+    DBMS_OUTPUT.PUT_LINE('Peak Hour        : Rs. ' || v_peak_charge);
+    DBMS_OUTPUT.PUT_LINE('Discount         : Rs. ' || v_discount);
+    DBMS_OUTPUT.PUT_LINE('Final Delivery   : Rs. ' || v_final_delivery);
+    DBMS_OUTPUT.PUT_LINE('Grand Total      : Rs. ' || v_grand_total);
+END;
+/

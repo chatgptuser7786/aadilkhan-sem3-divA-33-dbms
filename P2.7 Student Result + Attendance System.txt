@@ -1,0 +1,67 @@
+DECLARE
+    v_attendance NUMBER := 51;
+    v_theory NUMBER := 31;
+    v_practical NUMBER := 13;
+    v_assignment NUMBER := 10;
+    v_total NUMBER;
+    v_percentage NUMBER;
+    v_grade VARCHAR2(5);
+    v_result VARCHAR2(30);
+    v_remark VARCHAR2(50);
+BEGIN
+    IF v_attendance < 40 THEN
+        v_total := 0;
+        v_percentage := 0;
+        v_grade := 'F';
+        v_result := 'DETAINED';
+        v_remark := 'Attendance below 40%';
+    ELSIF v_theory < 28 THEN
+        v_total := v_theory + v_practical + LEAST(v_assignment, 10);
+        v_percentage := ROUND((v_total / 110) * 100, 2);
+        v_grade := 'F';
+        v_result := 'FAIL in Theory';
+        v_remark := 'Theory marks below passing marks';
+    ELSIF v_practical < 12 THEN
+        v_total := v_theory + v_practical + LEAST(v_assignment, 10);
+        v_percentage := ROUND((v_total / 110) * 100, 2);
+        v_grade := 'F';
+        v_result := 'FAIL in Practical';
+        v_remark := 'Practical marks below passing marks';
+    ELSE
+        v_total := v_theory + v_practical + LEAST(v_assignment, 10);
+        v_percentage := ROUND((v_total / 110) * 100, 2);
+
+        CASE
+            WHEN v_percentage >= 75 THEN v_grade := 'A+';
+            WHEN v_percentage >= 60 THEN v_grade := 'A';
+            WHEN v_percentage >= 50 THEN v_grade := 'B';
+            WHEN v_percentage >= 40 THEN v_grade := 'C';
+            WHEN v_percentage >= 35 THEN v_grade := 'D';
+            ELSE v_grade := 'F';
+        END CASE;
+
+        v_result := 'PASS';
+
+        IF v_percentage >= 75 THEN
+            v_remark := 'Excellent Performance';
+        ELSIF v_percentage >= 60 THEN
+            v_remark := 'Very Good Performance';
+        ELSIF v_percentage >= 50 THEN
+            v_remark := 'Good Performance';
+        ELSE
+            v_remark := 'Satisfactory Performance';
+        END IF;
+    END IF;
+
+    DBMS_OUTPUT.PUT_LINE('========== LJICA SEMESTER RESULT ==========');
+    DBMS_OUTPUT.PUT_LINE('Attendance       : ' || v_attendance || '%');
+    DBMS_OUTPUT.PUT_LINE('Theory Marks     : ' || v_theory || '/70');
+    DBMS_OUTPUT.PUT_LINE('Practical Marks  : ' || v_practical || '/30');
+    DBMS_OUTPUT.PUT_LINE('Assignment Marks : ' || LEAST(v_assignment, 10) || '/10');
+    DBMS_OUTPUT.PUT_LINE('Total Marks      : ' || v_total || '/110');
+    DBMS_OUTPUT.PUT_LINE('Percentage       : ' || v_percentage || '%');
+    DBMS_OUTPUT.PUT_LINE('Grade            : ' || v_grade);
+    DBMS_OUTPUT.PUT_LINE('Result           : ' || v_result);
+    DBMS_OUTPUT.PUT_LINE('Remark           : ' || v_remark);
+END;
+/

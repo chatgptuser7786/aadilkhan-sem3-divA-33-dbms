@@ -1,0 +1,43 @@
+DECLARE
+    v_roll NUMBER := 33;
+    v_gross_salary NUMBER;
+    v_taxable_income NUMBER;
+    v_tax NUMBER := 0;
+    v_tds NUMBER(10,2);
+    v_take_home NUMBER(10,2);
+BEGIN
+    v_gross_salary := v_roll * 50000;
+    v_taxable_income := GREATEST(v_gross_salary - 75000, 0);
+
+    CASE
+        WHEN v_taxable_income <= 300000 THEN
+            v_tax := 0;
+        WHEN v_taxable_income <= 700000 THEN
+            v_tax := (v_taxable_income - 300000) * 0.05;
+        WHEN v_taxable_income <= 1000000 THEN
+            v_tax := 20000 + (v_taxable_income - 700000) * 0.10;
+        WHEN v_taxable_income <= 1200000 THEN
+            v_tax := 50000 + (v_taxable_income - 1000000) * 0.15;
+        WHEN v_taxable_income <= 1500000 THEN
+            v_tax := 80000 + (v_taxable_income - 1200000) * 0.20;
+        ELSE
+            v_tax := 140000 + (v_taxable_income - 1500000) * 0.30;
+    END CASE;
+
+    v_tds := ROUND(v_tax / 12, 2);
+    v_take_home := ROUND((v_gross_salary - v_tax) / 12, 2);
+
+    DBMS_OUTPUT.PUT_LINE('========== INCOME TAX CALCULATOR ==========');
+    DBMS_OUTPUT.PUT_LINE('Roll No           : ' || v_roll);
+    DBMS_OUTPUT.PUT_LINE('Gross Salary      : Rs. ' || TO_CHAR(v_gross_salary, '99,99,999.99'));
+    DBMS_OUTPUT.PUT_LINE('Standard Deduction: Rs. 75,000');
+    DBMS_OUTPUT.PUT_LINE('Taxable Income    : Rs. ' || TO_CHAR(v_taxable_income, '99,99,999.99'));
+    DBMS_OUTPUT.PUT_LINE('Total Tax         : Rs. ' || TO_CHAR(v_tax, '99,99,999.99'));
+    DBMS_OUTPUT.PUT_LINE('Monthly TDS       : Rs. ' || TO_CHAR(v_tds, '99,999.99'));
+    DBMS_OUTPUT.PUT_LINE('Monthly Take Home : Rs. ' || TO_CHAR(v_take_home, '99,999.99'));
+
+    IF v_tax = 0 THEN
+        DBMS_OUTPUT.PUT_LINE('No tax this year - save more with PPF/ELSS!');
+    END IF;
+END;
+/
